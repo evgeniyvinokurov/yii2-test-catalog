@@ -141,6 +141,48 @@ class SiteController extends Controller
     }
 
     /**
+     * Returns active products in JSON format (API endpoint).
+     *
+     * @return array
+     */
+    public function actionProductsJson(): array
+    {
+        \Yii::$app->response->format = Response::FORMAT_JSON;
+
+        $products = Product::find()
+            ->where(['is_active' => 1])
+            ->with('category')
+            ->orderBy(['id' => SORT_DESC])
+            ->all();
+
+        $data = [];
+        foreach ($products as $product) {
+            $data[] = [
+                'id' => $product->id,
+                'title' => $product->title,
+                'slug' => $product->slug,
+                'price' => (float) $product->price,
+                'stock' => (int) $product->stock,
+                'is_active' => (bool) $product->is_active,
+                'description' => $product->description,
+                'category' => $product->category ? [
+                    'id' => $product->category->id,
+                    'title' => $product->category->title,
+                    'slug' => $product->category->slug,
+                ] : null,
+                'created_at' => $product->created_at,
+                'updated_at' => $product->updated_at,
+            ];
+        }
+
+        return [
+            'success' => true,
+            'count' => count($data),
+            'data' => $data,
+        ];
+    }
+
+    /**
      * Login action.
      *
      * @return Response|string

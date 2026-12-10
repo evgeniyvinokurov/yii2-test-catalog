@@ -21,8 +21,9 @@ $this->title = 'Каталог товаров';
         <app-footer></app-footer>
     </div>
 
-    <!-- Server-side product list (Yii ActiveRecord) -->
-    <?php if (!empty($products)): ?>
+    <?php 
+    
+    /*if (!empty($products)): ?>
         <table class="table table-bordered table-striped mt-4">
             <thead>
             <tr>
@@ -50,5 +51,5 @@ $this->title = 'Каталог товаров';
         <p>Всего активных товаров: <?= count($products) ?></p>
     <?php else: ?>
         <p>Товары не найдены.</p>
-    <?php endif; ?>
+    <?php endif; */?>
 </div>

@@ -52,6 +52,8 @@ $config = [
             'showScriptName' => false,
             'rules' => [
                 'catalog' => 'site/products',
+                'products' => 'site/products',
+                'products-json' => 'site/products-json',
             ],
         ],
     ],
