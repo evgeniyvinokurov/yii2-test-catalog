@@ -74,7 +74,7 @@ class SiteController extends Controller
     }
 
     /**
-     * Displays homepage.
+     * Displays homepage with product list (no CSS, plain output).
      *
      * @return string
      */
@@ -87,28 +87,40 @@ class SiteController extends Controller
             ->orderBy(['id' => SORT_DESC])
             ->all();
 
-        // // // Товары конкретной категории с фильтрацией по цене и наличию
-        // // $cheapInStock = Product::find()
-        // //     ->where(['category_id' => 3, 'is_active' => 1])
-        // //     ->andWhere(['>', 'stock', 0])
-        // //     ->andWhere(['<=', 'price', 5000])
-        // //     ->all();
-        
-        echo "<pre>";
-        var_dump($products);
-        echo "</pre>";
-        // Создание товара
-        $product = new Product([
-            'category_id' => 1,
-            'title' => 'Беспроводная мышь',
-            'slug' => 'besprovodnaya-mysh',
-            'price' => 1490.00,
-            'stock' => 15,
-            'is_active' => 1,
-        ]);
-        $product->save();
+        // Формируем простой текстовый вывод без CSS
+        $lines = [];
+        $lines[] = 'Список товаров';
+        $lines[] = str_repeat('=', 60);
+        $lines[] = sprintf(
+            '%-6s | %-25s | %-20s | %-10s | %-8s | %s',
+            'ID',
+            'Название',
+            'Категория',
+            'Цена',
+            'Остаток',
+            'Статус'
+        );
+        $lines[] = str_repeat('-', 60);
 
-        return $this->render('index');
+        foreach ($products as $product) {
+            $lines[] = sprintf(
+                '%-6d | %-25s | %-20s | %-10s | %-8d | %s',
+                $product->id,
+                $product->title,
+                $product->category?->title ?? '—',
+                $product->price . ' руб.',
+                $product->stock,
+                $product->is_active ? 'активен' : 'не активен'
+            );
+        }
+
+        $lines[] = str_repeat('-', 60);
+        $lines[] = 'Всего активных товаров: ' . count($products);
+
+        // Вывод без шаблона и без CSS
+        \Yii::$app->response->format = Response::FORMAT_RAW;
+
+        return implode(PHP_EOL, $lines);
     }
 
     /**
