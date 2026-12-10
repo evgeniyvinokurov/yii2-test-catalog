@@ -121,6 +121,23 @@ class SiteController extends Controller
         \Yii::$app->response->format = Response::FORMAT_RAW;
 
         return implode(PHP_EOL, $lines);
+    } 
+    
+    /**
+     * Displays product catalog with custom JS bundle.
+     *
+     * @return string
+     */
+    public function actionProducts(): string
+    {
+        // Активные товары с жадной загрузкой категории
+        $products = Product::find()
+            ->where(['is_active' => 1])
+            ->with('category')
+            ->orderBy(['id' => SORT_DESC])
+            ->all();
+
+        return $this->render('products', ['products' => $products]);
     }
 
     /**

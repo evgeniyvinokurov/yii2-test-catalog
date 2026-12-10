@@ -47,14 +47,13 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'catalog' => 'site/products',
             ],
         ],
-        */
     ],
     'params' => $params,
 ];
