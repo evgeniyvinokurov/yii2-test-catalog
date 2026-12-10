@@ -47,3 +47,7 @@ tests/_support/_generated
 
 #vagrant folder
 /.vagrant
+
+frontend/node_modules/*
+frontend/package-lock.json
+frontend/*~
