@@ -54,7 +54,7 @@ let ProductsService = {
 				products.push(product);
 			}
 
-			self.products = products;
+			// self.products is the shopping cart — do NOT overwrite it with API results
 			self.productsAll = self.productsAllComplete = products;
 
 			if (cb) cb(products);
@@ -139,15 +139,9 @@ let ProductsService = {
 		return "$" + parseFloat(sum).toFixed(2);
 	},
 	getCurrentProducts: function(cb) {
-		let self = this;
-		if (this.products.length > 0) {
-			if (cb) cb(this.products);
-			return this.products;
-		}
-		this.getByApi(function(products){
-			self.products = products;
-			if (cb) cb(products);
-		});
+		// Return cart contents only — never auto-fetch from API.
+		// An empty cart must stay empty, not be filled with the whole catalog.
+		if (cb) cb(this.products);
 		return this.products;
 	},
 	getAllProducts: function(cb) {
@@ -197,9 +191,14 @@ let ProductsService = {
 		return this.categories;
 	},
 	addProduct: function(item) {
-		this.products.push(item);
+		// Prevent duplicates — do not add the same product id twice
+		var alreadyInCart = this.products.some(function(p) { return p.id === item.id; });
+		if (!alreadyInCart) {
+			this.products.push(item);
+		}
 		return this.products;
-	}
+	},
+
 };
 
 export { ProductsService };
