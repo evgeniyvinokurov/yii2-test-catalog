@@ -152,24 +152,26 @@ let ProductsService = {
 		// Возвращаем текущее состояние (может быть пустым, пока идёт запрос)
 		return this.productsAll;
 	},
-	sortProducts: function(by ,direction){
-		return this.productsAll = this.productsAll.sort(function(a, b){
+	sortProducts: function(by, direction) {
+		return this.productsAll = this.productsAll.sort(function(a, b) {
 
 			if (by === "price" && direction === "asc") {
-				return a["priceval"]*1 > b["priceval"]*1;
+				return a["priceval"] - b["priceval"];
 			}
 
 			if (by === "price" && direction === "desc") {
-				return b["priceval"]*1 > a["priceval"]*1;
+				return b["priceval"] - a["priceval"];
 			}
 
 			if (by === "alph" && direction === "asc") {
-				return a["name"][0] > b["name"][0];
+				return a["name"].localeCompare(b["name"]);
 			}
 
 			if (by === "alph" && direction === "desc") {
-				return b["name"][0] > a["name"][0];
+				return b["name"].localeCompare(a["name"]);
 			}
+
+			return 0;
 		});
 	},
 	filterProductsCategory: function(category){
