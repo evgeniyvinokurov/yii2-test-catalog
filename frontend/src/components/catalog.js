@@ -77,7 +77,9 @@ let Catalog = Vue.component('catalog', {
       
   		ProductsService.getAllProducts(function(products){
   			self.products = products;
-  			self.categories = ProductsService.getCategories();
+          			ProductsService.getCategories(function(cats){
+            				self.categories = cats;
+          			});
   		});
 
   		this.bestPrice = ToolsService.getRandomFloat(0, 1000, 2);

@@ -16,7 +16,9 @@ let Categories = Vue.component('categories', {
     created: function() {
       var self = this;
       
-      this.categories = ProductsService.getCategories();
+      ProductsService.getCategories(function(cats){
+        self.categories = cats;
+      });
 
       this.$root.$on("showCategories", function(){        
         self.hiddenCategories = false;

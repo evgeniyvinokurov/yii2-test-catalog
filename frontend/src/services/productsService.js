@@ -180,6 +180,19 @@ let ProductsService = {
 	getCategories: function(cb) {
 		this.categories = [];
 		let self = this;
+
+		// Если товары уже загружены — берём категории из них сразу (без лишнего AJAX-запроса)
+		if (this.productsAllComplete.length > 0) {
+			for(let product of this.productsAllComplete){
+				if (self.categories.indexOf(product.category) == -1) {
+					self.categories.push(product.category);
+				}
+			}
+			if (cb) cb(self.categories);
+			return this.categories;
+		}
+
+		// Иначе загружаем товары и извлекаем категории из ответа
 		this.getByApi(function(products){
 			for(let product of products){
 				if (self.categories.indexOf(product.category) == -1) {
